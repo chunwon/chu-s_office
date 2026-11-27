@@ -454,7 +454,7 @@ main { padding: 22px 0 40px; }
 
 body.motion-on .room-pin { animation: bob 4.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
 body.motion-on .room-pin:hover,
-body.motion-on .room-pin:focus-visible { animation-play-state: paused; }
+body.motion-on .room-pin:focus-visible { animation: none; }
 @keyframes bob {
   0%, 100% { transform: translate(-50%, -50%) translateY(0); }
   50% { transform: translate(-50%, -50%) translateY(-7px); }
@@ -625,6 +625,7 @@ body.motion-on .room-pin__live { animation: pulse 2.6s ease-in-out infinite; }
 .agenda-item__body { flex: 1; min-width: 0; }
 .agenda-item__title { font-weight: 700; font-size: 0.94rem; letter-spacing: -0.01em; word-break: keep-all; }
 .agenda-item__meta { margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); }
+.agenda-item__meta .pill { white-space: normal; text-align: left; }
 .icon-btn {
   flex: none;
   width: 30px;
