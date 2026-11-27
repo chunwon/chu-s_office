@@ -35,6 +35,9 @@
 
 body[data-theme="clay"] {
   --bg: #f4e9dc;
+  --radius-lg: 26px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
   --surface: #fff7ec;
   --surface-2: #f7e8d6;
   --surface-3: #f2ddc6;
@@ -180,7 +183,7 @@ a { color: var(--wood-deep); }
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: max-content;
   display: inline-flex;
   align-items: center;
@@ -756,6 +759,7 @@ body.motion-on .room-pin__live { animation: pulse 2.6s ease-in-out infinite; }
   border: var(--border-w) solid #fffefb;
   box-shadow: var(--shadow-sm);
 }
+.assistant .pill { align-self: flex-start; }
 .assistant__name { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
 .assistant__role { font-size: 0.78rem; color: var(--muted); margin-top: -6px; }
 .assistant__doing {
