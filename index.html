@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>춘원님 비서실 · 춘원님 전용</title>
-<meta name="description" content="춘원님 전용 비서실 대시보드 — 오피스 맵, 회의실, 작업실, 비서현황, 연결현황, 메모.">
+<title>추냥님 비서실 · 추냥 님 전용</title>
+<meta name="description" content="추냥 님 전용 비서실 대시보드 — 오피스 맵, 주제별 기록, 회의실, 작업실, 비서현황, 연결현황, 메모.">
 <meta name="theme-color" content="#f6efe2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23f3ddba'/%3E%3Ctext y='.9em' x='50%25' text-anchor='middle' font-size='62'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -17,7 +17,7 @@
       <div class="brand">
         <div class="brand__mark" aria-hidden="true">👑</div>
         <div class="brand__text">
-          <h1 class="brand__title">춘원님 비서실 · <span class="brand__owner">춘원님 전용</span></h1>
+          <h1 class="brand__title">추냥님 비서실 · <span class="brand__owner">추냥 님 전용</span></h1>
           <p class="brand__sub">일정 · 주식 · 쇼핑 · 취미, 네 명의 비서가 함께합니다</p>
         </div>
       </div>
@@ -27,6 +27,9 @@
     <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
       <button class="tab" role="tab" id="tab-office" aria-label="오피스 맵" aria-controls="panel-office" aria-selected="true" data-tab="office">
         <span class="tab__icon" aria-hidden="true">🗺️</span><span class="tab__label">오피스 맵</span>
+      </button>
+      <button class="tab" role="tab" id="tab-topics" aria-label="주제별 기록" aria-controls="panel-topics" aria-selected="false" data-tab="topics" tabindex="-1">
+        <span class="tab__icon" aria-hidden="true">📚</span><span class="tab__label">주제별 기록</span>
       </button>
       <button class="tab" role="tab" id="tab-meeting" aria-label="회의실" aria-controls="panel-meeting" aria-selected="false" data-tab="meeting" tabindex="-1">
         <span class="tab__icon" aria-hidden="true">💬</span><span class="tab__label">회의실</span>
@@ -83,7 +86,7 @@
         <picture>
           <source srcset="assets/office-map.webp" type="image/webp">
           <img src="assets/office-map.png" width="1536" height="1024"
-               alt="춘원님 비서실 오피스 맵 — 지휘실, 대회의실, 작업실, 라운지가 있는 나무 톤 사무실" fetchpriority="high" decoding="async">
+               alt="추냥님 비서실 오피스 맵 — 지휘실, 대회의실, 작업실, 라운지가 있는 나무 톤 사무실" fetchpriority="high" decoding="async">
         </picture>
 
         <button class="room-pin" data-room="jihwi" style="--x:46%;--y:39%;--d:0s" aria-haspopup="dialog">
@@ -108,6 +111,30 @@
     </div>
 
     <div class="room-grid" id="room-grid"><!-- JS --></div>
+  </section>
+
+  <!-- ============ 주제별 기록 ============ -->
+  <section class="panel" id="panel-topics" role="tabpanel" aria-labelledby="tab-topics" tabindex="0" hidden>
+    <div class="section-head">
+      <div>
+        <h2>📚 주제별 기록</h2>
+        <p>지금까지 나눈 이야기를 주제별로 모았어요. 카드를 누르면 접히고 펼쳐져요.</p>
+      </div>
+      <span class="pill pill--clay" id="topics-count">4개 주제 · 12개 기록</span>
+    </div>
+
+    <div class="filter-row topics-filter" id="topics-filter" role="group" aria-label="주제 선택">
+      <button class="filter" type="button" data-topic-filter="all" aria-pressed="true">전체</button>
+      <button class="filter" type="button" data-topic-filter="camera" aria-pressed="false">📷 카메라</button>
+      <button class="filter" type="button" data-topic-filter="shopping" aria-pressed="false">🛒 쇼핑</button>
+      <button class="filter" type="button" data-topic-filter="stock" aria-pressed="false">📈 주식</button>
+      <button class="filter" type="button" data-topic-filter="office" aria-pressed="false">🗂️ 비서실</button>
+      <button class="filter filter--ghost" type="button" id="topics-toggle-all">모두 접기</button>
+    </div>
+
+    <div class="topic-grid" id="topic-grid"><!-- JS --></div>
+
+    <p class="topics-note">새로 진행된 일이 생기면 이 페이지 기록도 함께 고쳐 둘게요.</p>
   </section>
 
   <!-- ============ 회의실 ============ -->
@@ -249,7 +276,7 @@
         <span class="conn__mark" aria-hidden="true">📓</span>
         <span class="conn__body">
           <span class="conn__name">노션 메모장 <span class="pill pill--green">연결</span></span>
-          <span class="conn__account">춘원님 워크스페이스 · 메모장</span>
+          <span class="conn__account">노션 워크스페이스 · 생활 메모</span>
         </span>
         <span class="conn__arrow" aria-hidden="true">↗</span>
       </a>
@@ -313,7 +340,7 @@
 
     <div class="card memo-card">
       <div class="memo-head">
-        <span class="memo-head__label">춘원님 메모</span>
+        <span class="memo-head__label">추냥 님 메모</span>
         <span class="memo-state" id="memo-state" data-state="idle"><span class="dot" aria-hidden="true"></span>불러오는 중</span>
       </div>
       <label class="sr-only" for="memo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">메모장</label>
@@ -330,7 +357,7 @@
 
 <footer class="footer">
   <div class="shell">
-    춘원님 비서실 v1.0<span class="footer__sep">·</span>
+    추냥님 비서실 v1.1<span class="footer__sep">·</span>
     <a href="https://github.com/chunwon/chu-s_office" target="_blank" rel="noopener noreferrer">GitHub 저장소</a><span class="footer__sep">·</span>
     GitHub Pages 배포
   </div>

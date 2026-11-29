@@ -1,4 +1,4 @@
-/* 춘원님 비서실 — app.js */
+/* 추냥님 비서실 — app.js */
 (function () {
   "use strict";
 
@@ -207,7 +207,7 @@
   var AGENDA_SEED = [
     { id: "a1", title: "주식 자동매매 백테스트", note: "3년치 데이터로 전략 검증 · 결과는 다음 회의에서 공유", by: "🦉 주식 부엉이", done: false, created: "2026-11-24" },
     { id: "a2", title: "노션 메모장 활용", note: "메모 → 노션 정리 흐름 만들기", by: "🐰 일정 토끼", done: false, created: "2026-11-25" },
-    { id: "a3", title: "비서실 대시보드", note: "이 페이지 · 오피스 맵과 작업실 연동 점검", by: "👑 춘원님", done: false, created: "2026-11-26" }
+    { id: "a3", title: "비서실 대시보드", note: "이 페이지 · 오피스 맵과 작업실 연동 점검", by: "👑 추냥 님", done: false, created: "2026-11-26" }
   ];
   var agenda = load("agenda", AGENDA_SEED);
   if (!Array.isArray(agenda)) agenda = AGENDA_SEED;
@@ -260,7 +260,7 @@
         id: "a" + Date.now().toString(36),
         title: title,
         note: "",
-        by: "👑 춘원님",
+        by: "👑 추냥 님",
         done: false,
         created: new Date().toISOString().slice(0, 10)
       });
@@ -387,6 +387,182 @@
     });
   }
   renderTasks();
+
+  /* ---------- topics (주제별 기록) ---------- */
+  var TOPICS = [
+    {
+      id: "camera", emoji: "📷", name: "카메라 · 중고 장비", updated: "11/29 13:54",
+      items: [
+        {
+          title: "쓰는 기종", tag: "정보", tone: "plain",
+          text: "라이카 X (Typ 113)와 소니 A7, 두 시스템을 함께 쓰고 있습니다. 스레드 @im_chu_pic에는 주로 대구·라이카 사진을 올리고 있어요."
+        },
+        {
+          title: "SLRClub 팝니다 · 비조플렉스 1세대(typ020)", tag: "감시 중", tone: "gold",
+          text: "1시간마다 새 글을 확인하고 있습니다. 2026-11-29 13:54 기준 글번호 10050534까지 확인했고, 새 매물은 없었습니다. 시세 기준은 11/25에 올라왔던 1세대 본체 단품 30만 원입니다.",
+          links: [{ label: "SLRClub 팝니다 게시판 열기 ↗", href: "https://www.slrclub.com/" }]
+        }
+      ]
+    },
+    {
+      id: "shopping", emoji: "🛒", name: "쇼핑 · 혜택 · 생활", updated: "11/29",
+      items: [
+        {
+          title: "쿠쿠 밥솥 CRP-R109FGB 압력패킹 교체", tag: "확인 필요", tone: "clay",
+          text: "교체 영상 2건을 안내해 드렸습니다. 주문 전에 한 가지만 확인하시면 좋아요 — 쿠쿠몰 10인용 2중모션 패킹(CCP-DH10S) 공식 호환 목록에 CRP-R109FGB가 빠져 있어서, 상품명에 'CRP-R109FGB 호환'이 적혀 있는지 보시거나 쿠쿠 고객센터(1588-8899)에 확인하시는 게 안전합니다.",
+          links: [
+            { label: "교체 영상 ① 짧은 한국어 쇼츠 ↗", href: "https://www.youtube.com/watch?v=oihfQCITl4k" },
+            { label: "교체 영상 ② 돌기 맞추기 자세히 ↗", href: "https://www.youtube.com/watch?v=mJyoFUnb6sc" }
+          ]
+        },
+        {
+          title: "쿠팡 장바구니", tag: "결제 전", tone: "gold",
+          text: "동원참치 라이트 스탠다드 150g × 15개 2묶음(30캔, 55,000원)을 담아 두었습니다. 결제는 직접 확인하고 하시기로 했어요."
+        },
+        {
+          title: "당근 · 온누리상품권", tag: "보류", tone: "plain",
+          text: "월성1동 마일드참치 200g 20개(48,000원, 10g당 120원)까지 비교했고 월성주공5단지에 다녀오셨지만 구매는 하지 않았습니다. 온누리상품권으로는 강진농협 강진진미 10kg(36,500원, 무료배송)을 확인해 두었습니다."
+        },
+        {
+          title: "로또 1252회", tag: "낙첨", tone: "plain",
+          text: "2026-11-28 추첨 결과 5게임 모두 낙첨입니다. 당첨번호 9 · 19 · 23 · 28 · 33 · 44, 보너스 43."
+        },
+        {
+          title: "진행 중인 알림", tag: "예약", tone: "green",
+          text: "쿠팡체험단 선정 확인 — 매주 화요일 16:10 / 축사로 퀴즈 당첨 확인 — 12/2 14:00 / 지진안전 퀴즈 당첨 확인 — 12/4 14:00."
+        }
+      ]
+    },
+    {
+      id: "stock", emoji: "📈", name: "주식 · 투자", updated: "11/28",
+      items: [
+        {
+          title: "배움스쿨 새 글 알림", tag: "감시 중", tone: "gold",
+          text: "구독 중인 네이버 프리미엄 콘텐츠 '배움스쿨'에 새 글이 올라오면 5분 간격으로 확인해 요약해 드리고 있습니다."
+        },
+        {
+          title: "주식 자동매매 공부", tag: "대기", tone: "plain",
+          text: "계좌를 연결하지 않고 과거 주가로 조건을 테스트(백테스트)하는 것부터 시작하기로 했습니다. 테스트할 종목과 조건은 아직 정해지지 않아 기다리는 중이에요."
+        }
+      ]
+    },
+    {
+      id: "office", emoji: "🗂️", name: "비서실 · 메모", updated: "11/29",
+      items: [
+        {
+          title: "비서실 웹 대시보드", tag: "사용 중", tone: "green",
+          text: "지금 보고 계신 이 페이지입니다. 안드로이드 브라우저에서 '홈 화면에 추가'를 누르면 앱처럼 바로 열 수 있어요.",
+          links: [{ label: "chunwon.github.io/chu-s_office ↗", href: "https://chunwon.github.io/chu-s_office/" }]
+        },
+        {
+          title: "노션 메모장", tag: "사용 중", tone: "green",
+          text: "'생활 · 관심사 메모장' 페이지입니다. 하고 싶은 말을 메이트에게 하면 여기에 적어 드려요.",
+          links: [{ label: "노션 메모장 열기 ↗", href: "https://app.notion.com/p/4253631f5cf681b0b9becb895faa10c8" }]
+        },
+        {
+          title: "오늘 바뀐 것", tag: "11/29", tone: "clay",
+          text: "비서실 이름을 '추냥'으로 바꾸고, 이 주제별 기록 탭을 새로 넣었습니다."
+        }
+      ]
+    }
+  ];
+
+  var topicGrid = document.getElementById("topic-grid");
+  var topicsCountEl = document.getElementById("topics-count");
+  var topicsToggleAll = document.getElementById("topics-toggle-all");
+  var topicFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-topic-filter]"));
+  var topicFilter = load("topicFilter", "all");
+  if (!TOPICS.some(function (t) { return t.id === topicFilter; })) topicFilter = "all";
+
+  var topicOpen = load("topicOpen", null);
+  if (typeof topicOpen !== "object" || topicOpen === null) topicOpen = {};
+  TOPICS.forEach(function (t) {
+    if (typeof topicOpen[t.id] !== "boolean") topicOpen[t.id] = true;
+  });
+
+  function renderTopics() {
+    if (!topicGrid) return;
+    var total = TOPICS.reduce(function (n, t) { return n + t.items.length; }, 0);
+    if (topicsCountEl) topicsCountEl.textContent = TOPICS.length + "개 주제 · " + total + "개 기록";
+
+    var shown = TOPICS.filter(function (t) { return topicFilter === "all" || t.id === topicFilter; });
+    topicGrid.classList.toggle("is-single", topicFilter !== "all");
+
+    topicGrid.innerHTML = shown.map(function (t) {
+      var open = !!topicOpen[t.id];
+      var body = t.items.map(function (it) {
+        var linkHtml = (it.links || []).map(function (l) {
+          return '<a class="topic-link" href="' + esc(l.href) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "</a>";
+        }).join("");
+        return '<li class="topic-item">' +
+          '<div class="topic-item__head">' +
+          '<span class="topic-item__title">' + esc(it.title) + "</span>" +
+          '<span class="pill' + (it.tone && it.tone !== "plain" ? " pill--" + it.tone : "") + '">' + esc(it.tag) + "</span>" +
+          "</div>" +
+          '<p class="topic-item__text">' + esc(it.text) + "</p>" +
+          (linkHtml ? '<div class="topic-item__links">' + linkHtml + "</div>" : "") +
+          "</li>";
+      }).join("");
+
+      return '<article class="topic' + (open ? " is-open" : "") + '" data-topic="' + esc(t.id) + '">' +
+        '<h3 class="topic__heading">' +
+        '<button class="topic__head" type="button" aria-expanded="' + (open ? "true" : "false") +
+        '" aria-controls="topic-body-' + esc(t.id) + '" data-topic-toggle="' + esc(t.id) + '">' +
+        '<span class="topic__emoji" aria-hidden="true">' + t.emoji + "</span>" +
+        '<span class="topic__titles"><span class="topic__name">' + esc(t.name) + "</span>" +
+        '<span class="topic__meta">' + t.items.length + "개 기록 · 최근 " + esc(t.updated) + "</span></span>" +
+        '<span class="topic__chev" aria-hidden="true">⌄</span>' +
+        "</button></h3>" +
+        '<div class="topic__body" id="topic-body-' + esc(t.id) + '"' + (open ? "" : " hidden") + ">" +
+        '<ul class="topic__list">' + body + "</ul></div>" +
+        "</article>";
+    }).join("");
+
+    topicFilterButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.topicFilter === topicFilter ? "true" : "false");
+    });
+    if (topicsToggleAll) {
+      var allOpen = shown.every(function (t) { return !!topicOpen[t.id]; });
+      topicsToggleAll.textContent = allOpen ? "모두 접기" : "모두 펼치기";
+    }
+  }
+
+  if (topicGrid) {
+    topicGrid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-topic-toggle]");
+      if (!btn) return;
+      var id = btn.dataset.topicToggle;
+      topicOpen[id] = !topicOpen[id];
+      save("topicOpen", topicOpen);
+      renderTopics();
+      var again = topicGrid.querySelector('[data-topic-toggle="' + id + '"]');
+      if (again && again.focus) {
+        try { again.focus({ preventScroll: true }); } catch (err) { again.focus(); }
+      }
+    });
+  }
+
+  topicFilterButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      topicFilter = b.dataset.topicFilter;
+      if (topicFilter !== "all") topicOpen[topicFilter] = true;
+      save("topicFilter", topicFilter);
+      save("topicOpen", topicOpen);
+      renderTopics();
+    });
+  });
+
+  if (topicsToggleAll) {
+    topicsToggleAll.addEventListener("click", function () {
+      var shown = TOPICS.filter(function (t) { return topicFilter === "all" || t.id === topicFilter; });
+      var allOpen = shown.every(function (t) { return !!topicOpen[t.id]; });
+      shown.forEach(function (t) { topicOpen[t.id] = !allOpen; });
+      save("topicOpen", topicOpen);
+      renderTopics();
+    });
+  }
+
+  renderTopics();
 
   /* ---------- memo ---------- */
   var memo = document.getElementById("memo");
