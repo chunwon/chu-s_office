@@ -211,6 +211,13 @@
   ];
   var agenda = load("agenda", AGENDA_SEED);
   if (!Array.isArray(agenda)) agenda = AGENDA_SEED;
+  /* 예전에 저장된 '춘원님' 표기를 새 호칭으로 바꿔 보여 준다 */
+  agenda = agenda.map(function (a) {
+    if (a && typeof a.by === "string" && a.by.indexOf("춘원") !== -1) {
+      return Object.assign({}, a, { by: a.by.replace(/춘원님/g, "추냥 님").replace(/춘원/g, "추냥") });
+    }
+    return a;
+  });
   var agendaList = document.getElementById("agenda-list");
   var agendaCount = document.getElementById("meeting-count");
   var agendaForm = document.getElementById("agenda-form");
